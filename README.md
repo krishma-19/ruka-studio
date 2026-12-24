@@ -35,3 +35,8 @@ Show, character and episode data use SQLite. Back up the database and all OAuth 
 Use HTTPS, strong server authentication, per-user authorization, restricted CORS, rate limits and secure backups before public deployment. Uplika is a third-party service with its own plan limits and privacy policy. YouTube API quotas and AI compute are not unlimited. No software can guarantee zero bugs.
 
 Licensed under MIT.
+
+
+## YouTube publishing with Uplika
+
+Ruka Studio includes a Uplika-first YouTube Control Center. Configure a server-side `UPLIKA_API_KEY` with `accounts:read`, `posts:read`, and `posts:write` scopes. See [the Uplika integration guide](docs/UPLIKA_INTEGRATION.md). The ChatGPT Uplika OAuth connection is separate from Ruka's REST API key.
