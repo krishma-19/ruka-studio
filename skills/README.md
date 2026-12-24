@@ -1,24 +1,17 @@
 # YouTube agent skills
 
-The full skill pack supplied by the project owner is stored in `youtube-agent-skills.zip`. Extract it from the repository root:
+Ruka Studio now contains 11 skill instruction files under `skills/youtube/`:
 
-```bash
-python scripts/extract-youtube-skills.py
-```
-
-This creates `youtube-agent-skills/yt-*/` folders containing the original `SKILL.md` instructions and helper scripts.
-
-Included skills (11):
 - `yt-audit` — channel/video audit
-- `yt-chapters` — chapter boundaries and timestamp validation
+- `yt-chapters` — chapter timestamps
 - `yt-comment` — comment triage and reply drafts
-- `yt-edit` — transcript-based edit decision list
-- `yt-package` — title and thumbnail packaging checks
-- `yt-plan` — content calendar planning
-- `yt-retention` — audience-retention diagnosis
-- `yt-script` — hook scoring and script structure
-- `yt-seo` — descriptions, tags and search intent
-- `yt-shorts` — find self-contained Shorts from long-form transcripts
-- `yt-viral` — public competitor/topic research
+- `yt-edit` — transcript edit decision list
+- `yt-package` — title and thumbnail pairing
+- `yt-plan` — content calendar
+- `yt-retention` — audience-retention analysis
+- `yt-script` — hooks and scripts
+- `yt-seo` — descriptions and tags
+- `yt-shorts` — Shorts selection and scripting
+- `yt-viral` — public competitor research
 
-These are agent instructions and local analysis helpers. They do not independently generate videos or bypass platform permissions. See [Uplika integration](../docs/UPLIKA_INTEGRATION.md) for connected YouTube publishing.
+These skill files are agent instructions. They are not video-generation engines. Publishing actions must use the connected Uplika MCP tools and require creator approval. See [Uplika integration](../docs/UPLIKA_INTEGRATION.md).
