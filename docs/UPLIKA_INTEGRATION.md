@@ -12,10 +12,12 @@ See https://uplika.com/en/docs/auth.
 ## Configure Ruka Studio
 
 1. Connect your YouTube channel in Uplika: https://uplika.com/dashboard/connections.
-2. Create a REST API key with only these scopes: `accounts:read`, `posts:read`, and `posts:write`.
-3. Set `UPLIKA_API_KEY` in the **server** environment. Never put it in a `VITE_*` variable, frontend code, GitHub, or a committed .env file.
-4. If the key can see multiple YouTube channels, set `UPLIKA_YOUTUBE_ACCOUNT_ID`; otherwise Ruka selects the one active YouTube account.
-5. Restart the API server and open **YouTube Control** in Ruka Studio.
+2. In Uplika, open **API Keys** and create a key named for Ruka Studio. Choose **Read & write** permission so the server can read the connected channel and publish videos. The API-key screen uses this permission choice; do not look for separate scope checkboxes.
+3. Choose the workspace(s) this key may access. Keep the key limited to the workspace containing the YouTube channel whenever possible.
+4. Set `UPLIKA_API_KEY` in the **server** environment. Never put it in a `VITE_*` variable, frontend code, GitHub, or a committed .env file. Uplika shows the plaintext key once; store it securely.
+5. If the key is allowed to access multiple workspaces, set `UPLIKA_WORKSPACE_ID` to the workspace ID for the YouTube channel. Ruka sends it as the `x-uplika-workspace` request header. A key limited to one workspace does not need this variable.
+6. If the selected workspace exposes multiple YouTube channels, set `UPLIKA_YOUTUBE_ACCOUNT_ID` to the exact channel connection ID. Otherwise Ruka selects the only active YouTube channel it can see.
+7. Restart the API server and open **YouTube Control** in Ruka Studio.
 
 The API base defaults to `https://api.uplika.com`.
 
@@ -23,7 +25,7 @@ The API base defaults to `https://api.uplika.com`.
 
 - `GET /api/uplika/status` — whether a server key is configured (never returns the key).
 - `GET /api/uplika/accounts` — channels visible to the key.
-- `GET /api/uplika/youtube/overview` — selected channel, latest five channel posts and quota if available.
+- `GET /api/uplika/youtube/overview` — selected channel, latest five channel posts and quota when available.
 - `GET /api/uplika/posts/:id` — read the current Uplika publish record.
 - `POST /api/uplika/youtube/upload` — stream a video to temporary server storage, upload it through Uplika's presign/PUT/complete flow, then create a YouTube post. Ruka caps this upload route at 1 GB.
 
@@ -41,6 +43,7 @@ Uplika's current YouTube docs list 5 posts per 24 hours and 20 deletes per 24 ho
 
 Sources:
 - Authentication: https://uplika.com/en/docs/auth
+- API keys: https://uplika.com/en/manual/api-keys
 - YouTube: https://uplika.com/en/docs/youtube
 - Posts API: https://uplika.com/en/docs/posts
 - Media API: https://uplika.com/en/docs/media
