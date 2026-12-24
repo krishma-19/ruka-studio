@@ -1,5 +1,7 @@
-# ChatGPT MCP app
+# ChatGPT MCP app connection
 
-The shared server exposes a remote MCP endpoint at `https://YOUR_HOST/mcp`. Add it as a custom MCP app/connector in ChatGPT wherever custom MCP connections are enabled. The server provides `nebula_create_show`, `nebula_list_shows`, `nebula_get_show`, `nebula_add_character`, `nebula_create_episode`, and `nebula_generation_status`.
+NEBULA SHOWS exposes one shared remote MCP server at `https://YOUR_HOST/mcp`. Once deployed over HTTPS, add that URL as a custom MCP app/connector in ChatGPT in an account/workspace where custom MCP connections are enabled. Choose the available write permissions if prompted. The server exposes show, character, episode and Instagram publishing tools.
 
-Set `NEBULA_API_TOKEN` before public deployment. Custom MCP availability and write permissions depend on current ChatGPT plan/workspace controls; this repository does not bypass account restrictions.
+For local development, `http://localhost:8787/mcp` is only reachable from your own device; it is not a remote connector URL. Do not publish API tokens in prompts or frontend source. Configure `NEBULA_API_TOKEN` on the server and use a supported authenticated MCP connection flow when available. Custom MCP availability and write permissions depend on the current ChatGPT plan/workspace settings; the repository cannot bypass those restrictions.
+
+See `../../docs/ARCHITECTURE.md` for the shared-server design.

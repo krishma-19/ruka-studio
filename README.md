@@ -1,6 +1,6 @@
 # NEBULA SHOWS ✦
 
-Open-source story universe builder with a shared MCP backend for ChatGPT and Claude and a responsive standalone web studio.
+Open-source story universe builder with one shared MCP server for ChatGPT and Claude, a responsive web studio, SQLite persistence and an optional Instagram publishing adapter.
 
 ## Run locally
 
@@ -16,20 +16,32 @@ Web studio: `http://localhost:5173`
 API health: `http://localhost:8787/health`  
 Remote MCP endpoint: `http://localhost:8787/mcp`
 
-## Structure
+## Persistent data
 
-- `apps/web-studio` — React + Vite creator interface
-- `apps/chatgpt-app` — ChatGPT MCP connection instructions
-- `server/mcp-server` — shared MCP server and REST API
-- `packages/shared` — shared domain types
-- `docs` — architecture and Claude setup
+Show, character and episode data are stored in SQLite at `./data/nebula.sqlite` by default. Change `NEBULA_DB_PATH` to choose another path. Data survives server restarts. Back up the database file regularly.
 
-## Current capabilities
+## MCP tools
 
-Create and list shows, add reusable character profiles, create episode outlines, and inspect configured generation integrations. Data is currently in memory and resets when the server restarts.
+- `nebula_create_show`, `nebula_list_shows`, `nebula_get_show`
+- `nebula_add_character`, `nebula_create_episode`
+- `nebula_instagram_status`, `nebula_instagram_publish_image`, `nebula_instagram_publish_reel`
+- `nebula_generation_status`
+
+ChatGPT setup: `apps/chatgpt-app/README.md`  
+Claude setup: `docs/CLAUDE_CONNECTOR.md`  
+Instagram setup: `docs/INSTAGRAM_ADAPTER.md`  
+Database details: `docs/DATABASE.md`
+
+## Instagram adapter
+
+Uses Meta's Instagram Graph API for eligible professional accounts. Configure server-side `INSTAGRAM_USER_ID`, `INSTAGRAM_ACCESS_TOKEN` and `META_GRAPH_API_VERSION`. Posts/reels must already be hosted at publicly accessible HTTPS URLs. Publishing is not available until Meta app permissions and credentials are configured.
 
 ## Honest generation policy
 
-This starter does not claim to generate images, video or audio until a real provider adapter is configured. Free/open-source software does not make GPU compute, hosting, storage or bandwidth unlimited or free. Add persistent storage, authentication, HTTPS and rate limiting before public production.
+This project does not pretend to generate media without a real model/provider adapter. Open-source software does not make GPU compute, hosting, storage, bandwidth or Instagram API access unlimited or free. Configure providers and secure hosting before production.
 
-See `docs/ARCHITECTURE.md` and `docs/CLAUDE_CONNECTOR.md`. Licensed under MIT.
+## Security before public deployment
+
+Set a strong `NEBULA_API_TOKEN`, use HTTPS, add per-user authorization/OAuth, restrict CORS, configure backups and rate limits, and store uploaded media in private object storage. Do not commit `.env` or real tokens.
+
+Licensed under MIT.
