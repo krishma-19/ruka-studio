@@ -1,0 +1,18 @@
+services:
+  - type: web
+    name: ruka-studio-api
+    runtime: node
+    plan: free
+    region: singapore
+    branch: main
+    buildCommand: npm install && npm run build --workspace=@nebula/mcp-server
+    startCommand: npm run start --workspace=@nebula/mcp-server
+    healthCheckPath: /health
+    autoDeploy: true
+    envVars:
+      - key: NODE_VERSION
+        value: 22.14.0
+      - key: UPLIKA_API_BASE_URL
+        value: https://api.uplika.com
+      - key: NEBULA_API_TOKEN
+        sync: false
