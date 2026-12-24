@@ -77,7 +77,7 @@ export async function uploadYoutubeVideo(input: { videoPath: string; title: stri
   return { videoId: response.data.id, title: response.data.snippet?.title, privacyStatus: response.data.status?.privacyStatus, publishAt: response.data.status?.publishAt, url: response.data.id ? `https://www.youtube.com/watch?v=${response.data.id}` : undefined };
 }
 export async function youtubeAnalytics(input: { startDate: string; endDate: string }) {
-  if (!/^\\d{4}-\\d{2}-\\d{2}$/.test(input.startDate) || !/^\\d{4}-\\d{2}-\\d{2}$/.test(input.endDate)) throw new Error("Dates must use YYYY-MM-DD.");
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(input.startDate) || !/^\d{4}-\d{2}-\d{2}$/.test(input.endDate)) throw new Error("Dates must use YYYY-MM-DD.");
   const auth = await client();
   const analytics = google.youtubeAnalytics({ version: "v2", auth });
   const response = await analytics.reports.query({ ids: "channel==MINE", startDate: input.startDate, endDate: input.endDate, metrics: "views,estimatedMinutesWatched,subscribersGained,likes,comments", dimensions: "day", sort: "day" });
