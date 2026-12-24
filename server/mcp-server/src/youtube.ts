@@ -92,7 +92,7 @@ export async function recommendYoutubeUploadTimes(timeZone = "Asia/Kolkata") {
   const playlist = await yt.playlistItems.list({ part: ["contentDetails"], playlistId: uploadsId, maxResults: 50 });
   const ids = (playlist.data.items ?? []).map(x => x.contentDetails?.videoId).filter((x): x is string => Boolean(x));
   if (ids.length < 3) return { sampleSize: ids.length, timeZone, recommendations: [], message: "Publish at least 3 videos before this feature can compare your channel's historical upload hours." };
-  const videos = await yt.videos.list({ part: ["snippet"], id: ids.join(","), maxResults: 50 });
+  const videos = await yt.videos.list({ part: ["snippet"], id: ids, maxResults: 50 });
   const startDate = new Date(Date.now() - 365 * 86400000).toISOString().slice(0, 10);
   const endDate = new Date(Date.now() - 2 * 86400000).toISOString().slice(0, 10);
   const analytics = google.youtubeAnalytics({ version: "v2", auth });
