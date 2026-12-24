@@ -8,7 +8,7 @@ python scripts/extract-youtube-skills.py
 
 This creates `youtube-agent-skills/yt-*/` folders containing the original `SKILL.md` instructions and helper scripts.
 
-Included skills:
+Included skills (11):
 - `yt-audit` — channel/video audit
 - `yt-chapters` — chapter boundaries and timestamp validation
 - `yt-comment` — comment triage and reply drafts
@@ -21,4 +21,4 @@ Included skills:
 - `yt-shorts` — find self-contained Shorts from long-form transcripts
 - `yt-viral` — public competitor/topic research
 
-These skills are agent instructions and local analysis helpers. They do not independently generate videos or bypass platform permissions. See [Uplika integration](../docs/UPLIKA_INTEGRATION.md) for connected YouTube publishing.
+These are agent instructions and local analysis helpers. They do not independently generate videos or bypass platform permissions. See [Uplika integration](../docs/UPLIKA_INTEGRATION.md) for connected YouTube publishing.
