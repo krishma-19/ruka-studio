@@ -10,7 +10,7 @@ The project also retains an optional direct Google OAuth adapter for self-hosted
 
 ## Included YouTube agent skills
 
-The uploaded skill pack is preserved at `skills/youtube-agent-skills.zip`. It contains 10 YouTube workflows and their helper scripts. See [skills/README.md](skills/README.md) and extract it at the repository root to use the individual `SKILL.md` files.
+Eleven individual skill definitions are committed under `skills/youtube/`: channel audit, chapters, comments, edit decisions, title/thumbnail packaging, planning, retention, scripting, SEO, Shorts and viral research. See [skills/README.md](skills/README.md).
 
 ## Run locally
 
