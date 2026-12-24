@@ -4,7 +4,7 @@ import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { Character, CreateShowInput, Episode, Show } from "@nebula/shared";
 
-const dbFile = resolve(process.env.NEBULA_DB_PATH ?? "./data/nebula.sqlite");
+const dbFile = resolve(process.env.NEBULA_DB_PATH ?? "../../data/nebula.sqlite");
 mkdirSync(dirname(dbFile), { recursive: true });
 const db = new Database(dbFile);
 db.pragma("journal_mode = WAL");

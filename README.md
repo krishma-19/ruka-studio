@@ -18,7 +18,7 @@ Remote MCP endpoint: `http://localhost:8787/mcp`
 
 ## Persistent data
 
-Show, character and episode data are stored in SQLite at `./data/nebula.sqlite` by default. Change `NEBULA_DB_PATH` to choose another path. Data survives server restarts. Back up the database file regularly.
+Show, character and episode data are stored in SQLite at `./data/nebula.sqlite` by default when launched through the npm workspace scripts. Change `NEBULA_DB_PATH` to choose another path. Data survives server restarts. Back up the database file regularly.
 
 ## MCP tools
 
@@ -32,16 +32,16 @@ Claude setup: `docs/CLAUDE_CONNECTOR.md`
 Instagram setup: `docs/INSTAGRAM_ADAPTER.md`  
 Database details: `docs/DATABASE.md`
 
+## Security
+
+Local development leaves `NEBULA_API_TOKEN` blank. Before remote deployment set a strong token, use HTTPS and add per-user authentication/OAuth, restricted CORS, backups and rate limits. Do not put server tokens in browser code or commit `.env`.
+
 ## Instagram adapter
 
 Uses Meta's Instagram Graph API for eligible professional accounts. Configure server-side `INSTAGRAM_USER_ID`, `INSTAGRAM_ACCESS_TOKEN` and `META_GRAPH_API_VERSION`. Posts/reels must already be hosted at publicly accessible HTTPS URLs. Publishing is not available until Meta app permissions and credentials are configured.
 
 ## Honest generation policy
 
-This project does not pretend to generate media without a real model/provider adapter. Open-source software does not make GPU compute, hosting, storage, bandwidth or Instagram API access unlimited or free. Configure providers and secure hosting before production.
-
-## Security before public deployment
-
-Set a strong `NEBULA_API_TOKEN`, use HTTPS, add per-user authorization/OAuth, restrict CORS, configure backups and rate limits, and store uploaded media in private object storage. Do not commit `.env` or real tokens.
+This project does not pretend to generate media without a real model/provider adapter. Open-source software does not make GPU compute, hosting, storage, bandwidth or Instagram API access unlimited or free.
 
 Licensed under MIT.

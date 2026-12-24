@@ -1,4 +1,6 @@
-import "dotenv/config";
+import dotenv from "dotenv";
+import { resolve } from "node:path";
+dotenv.config({ path: process.env.DOTENV_CONFIG_PATH ?? resolve(process.cwd(), "../../.env") });
 import express from "express";
 import cors from "cors";
 import { McpServer } from "@modelcontextprotocol/sdk/server/mcp.js";
@@ -34,4 +36,4 @@ app.post("/api/instagram/publish/image",async(q,r)=>{try{r.status(201).json(awai
 app.post("/api/instagram/publish/reel",async(q,r)=>{try{r.status(201).json(await publishInstagramReel(q.body));}catch(e){r.status(400).json({error:e instanceof Error?e.message:"Instagram publish failed"});}});
 app.get("/api/providers",(_q,r)=>r.json({providers:[{id:"comfyui",kind:"image-video",configured:false,freeSoftware:true,requiresHardware:true},{id:"piper",kind:"tts",configured:false,freeSoftware:true,requiresLocalRuntime:true},{id:"ffmpeg",kind:"editing",configured:false,freeSoftware:true,requiresLocalRuntime:true},{id:"instagram-graph",kind:"social-publishing",configured:instagramStatus().configured,freeSoftware:true,requiresMetaProfessionalAccount:true}],notice:"Open-source software does not make compute or hosting unlimited."}));
 app.all("/mcp",async(req,res)=>{const transport=new StreamableHTTPServerTransport({sessionIdGenerator:undefined});res.on("close",()=>{void transport.close();});const mcp=makeMcp();await mcp.connect(transport);await transport.handleRequest(req,res,req.body);});
-const port=Number(process.env.PORT??8787);app.listen(port,process.env.HOST??"0.0.0.0",()=>console.log(`NEBULA SHOWS listening on :${port}; SQLite: ${process.env.NEBULA_DB_PATH??"./data/nebula.sqlite"}`));
+const port=Number(process.env.PORT??8787);app.listen(port,process.env.HOST??"0.0.0.0",()=>console.log(`NEBULA SHOWS listening on :${port}; SQLite: ${process.env.NEBULA_DB_PATH??"../../data/nebula.sqlite"}`));
