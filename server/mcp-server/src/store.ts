@@ -31,6 +31,7 @@ CREATE TABLE IF NOT EXISTS episodes (
 CREATE INDEX IF NOT EXISTS idx_shows_updated ON shows(updated_at DESC);
 CREATE INDEX IF NOT EXISTS idx_characters_show ON characters(show_id);
 CREATE INDEX IF NOT EXISTS idx_episodes_show ON episodes(show_id, season, number);
+CREATE TABLE IF NOT EXISTS skills (id TEXT PRIMARY KEY,name TEXT NOT NULL UNIQUE,description TEXT NOT NULL,category TEXT NOT NULL,instructions TEXT NOT NULL,source_file TEXT NOT NULL,enabled INTEGER NOT NULL DEFAULT 1,installed_at TEXT NOT NULL);
 `);
 const now = () => new Date().toISOString();
 const showRows = db.prepare("SELECT * FROM shows ORDER BY updated_at DESC");
@@ -58,3 +59,8 @@ export function createEpisode(showId:string,input:Pick<Episode,"season"|"number"
  db.prepare("UPDATE shows SET updated_at=? WHERE id=?").run(now(),showId); return episode;
 }
 export function closeStore(){ db.close(); }
+
+export function listSkills(){return db.prepare("SELECT id,name,description,category,source_file AS sourceFile,enabled,installed_at AS installedAt FROM skills ORDER BY category,name").all().map((r:any)=>({...r,enabled:Boolean(r.enabled)}));}
+export function installSkill(s:{name:string;description:string;category:string;instructions:string;sourceFile:string}){const id=randomUUID(),stamp=now();db.prepare("INSERT INTO skills(id,name,description,category,instructions,source_file,enabled,installed_at) VALUES(?,?,?,?,?,?,1,?) ON CONFLICT(name) DO UPDATE SET description=excluded.description,category=excluded.category,instructions=excluded.instructions,source_file=excluded.source_file,enabled=1,installed_at=excluded.installed_at").run(id,s.name,s.description,s.category,s.instructions,s.sourceFile,stamp);return db.prepare("SELECT id,name,description,category,source_file AS sourceFile,enabled,installed_at AS installedAt FROM skills WHERE name=?").get(s.name);}
+export function setSkillEnabled(id:string,enabled:boolean){db.prepare("UPDATE skills SET enabled=? WHERE id=?").run(enabled?1:0,id);return db.prepare("SELECT id,name,description,category,source_file AS sourceFile,enabled,installed_at AS installedAt FROM skills WHERE id=?").get(id);}
+export function deleteSkill(id:string){return db.prepare("DELETE FROM skills WHERE id=?").run(id).changes>0;}

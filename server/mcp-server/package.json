@@ -17,7 +17,8 @@
     "dotenv": "^16.4.7",
     "express": "^5.1.0",
     "zod": "^3.25.0",
-    "googleapis": "^144.0.0"
+    "googleapis": "^144.0.0",
+    "fflate": "^0.8.2"
   },
   "devDependencies": {
     "@types/better-sqlite3": "^7.6.12",

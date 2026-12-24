@@ -7,11 +7,13 @@ import { addCharacter, createEpisode, createShow, getShow, listShows } from "./s
 import { instagramStatus, publishInstagramImage, publishInstagramReel } from "./instagram.js";
 import { completeYoutubeOAuth, recommendYoutubeUploadTimes, uploadYoutubeVideo, youtubeAnalytics, youtubeAuthorizationUrl, youtubeConfigStatus } from "./youtube.js";
 import { registerUplikaRoutes } from "./uplika.js";
+import { registerSkillsRoutes } from "./skills.js";
 
 const app=express(); app.use(cors()); app.use(express.json({limit:"1mb"}));
 const token=process.env.NEBULA_API_TOKEN??"";
 app.use((req,res,next)=>{if(!token||req.path==="/health"||req.path==="/api/youtube/auth"||req.path==="/api/youtube/oauth2callback")return next();const supplied=req.header("authorization")?.replace(/^Bearer /i,"");if(supplied!==token)return res.status(401).json({error:"Unauthorized"});next();});
 registerUplikaRoutes(app);
+registerSkillsRoutes(app);
 function makeMcp(){
  const mcp=new McpServer({name:"ruka-studio",version:"0.2.0"});
  const registerTool=(name:string,description:string,inputSchema:z.ZodRawShape,handler:(input:any)=>Promise<any>|any)=>mcp.registerTool(name,{description,inputSchema},handler);
