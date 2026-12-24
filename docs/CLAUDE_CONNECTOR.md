@@ -1,5 +1,13 @@
-# Claude remote MCP connector
+# Claude remote MCP connectors for Ruka Studio
 
-Deploy the shared MCP server to a public HTTPS endpoint ending in `/mcp`. In Claude, open **Settings → Connectors → Add custom connector** (labels may change) and enter the endpoint URL. Authorize the requested tools. Claude and ChatGPT use the same MCP server and database; there is no second data store to synchronize.
+Ruka Studio's own MCP server can be deployed to a public HTTPS endpoint ending in `/mcp` for show, character, episode and Instagram tools.
 
-For a local development server, use a secure HTTPS tunnel only for temporary testing. Never expose an unauthenticated production server. Configure `NEBULA_API_TOKEN` and use a supported OAuth/authentication method for the remote connector. Connector availability depends on the Claude plan and account controls.
+For YouTube channel access, add Uplika as a separate custom connector:
+1. Connect the channel at https://uplika.com/dashboard/connections.
+2. In Claude, open **Settings → Connectors → Add custom connector** (labels can change).
+3. Enter `https://api.uplika.com/mcp` and complete the OAuth approval.
+4. Confirm the intended YouTube channel is connected before using publish or channel-management tools.
+
+The Uplika connector and Ruka Studio MCP endpoint are separate servers. The included YouTube agent skills are stored in `skills/youtube-agent-skills.zip`; extract them using `python scripts/extract-youtube-skills.py` from the repository root.
+
+Connector availability depends on the Claude plan and account controls. See https://github.com/uplika/uplika-mcp and ../../docs/UPLIKA_INTEGRATION.md.
