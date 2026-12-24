@@ -1,9 +1,11 @@
+import dotenv from "dotenv";
 import { randomUUID } from "node:crypto";
 import Database from "better-sqlite3";
 import { mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import type { Character, CreateShowInput, Episode, Show } from "@nebula/shared";
 
+dotenv.config({ path: process.env.DOTENV_CONFIG_PATH ?? resolve(process.cwd(), "../../.env") });
 const dbFile = resolve(process.env.NEBULA_DB_PATH ?? "../../data/nebula.sqlite");
 mkdirSync(dirname(dbFile), { recursive: true });
 const db = new Database(dbFile);
