@@ -1,8 +1,12 @@
 {
-  "name": "nebula-shows",
+  "name": "ruka-studio",
   "private": true,
   "version": "0.1.0",
-  "workspaces": ["apps/*", "server/*", "packages/*"],
+  "workspaces": [
+    "apps/*",
+    "server/*",
+    "packages/*"
+  ],
   "scripts": {
     "dev": "concurrently -k -n api,web -c cyan,magenta \"npm:dev:api\" \"npm:dev:web\"",
     "dev:api": "npm --workspace @nebula/mcp-server run dev",
@@ -10,5 +14,8 @@
     "build": "npm run build --workspaces --if-present",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
-  "devDependencies": {"concurrently": "^9.1.2", "typescript": "^5.8.3"}
-}
+  "devDependencies": {
+    "concurrently": "^9.1.2",
+    "typescript": "^5.8.3"
+  }
+}\n
